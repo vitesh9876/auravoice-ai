@@ -4,3 +4,9 @@ python-multipart
 librosa
 soundfile
 numpy
+scipy
+praat-parselmouth
+transformers
+torch
+scikit-learn
+sentencepiece
