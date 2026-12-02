@@ -1,3 +1,5 @@
+[![License](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
+
 # 🎙️ AuraVoice AI: Multi-Modal Health & Sentiment Diagnostic
 
 AuraVoice is an advanced, multi-modal Machine Learning and Digital Signal Processing (DSP) platform designed to extract clinical-grade vocal biomarkers and perform real-time AI inference on human speech. 
@@ -118,3 +120,7 @@ This system is calibrated for consumer-grade laptop microphones. Standard laptop
 *   **Segmental SNR (SSNR):** Dynamic noise-floor isolation.
 *   **Thresholded ZCR & Median Pitch Smoothing:** To prevent hardware static from ruining acoustic biomarkers.
 *   **RAP/APQ5 Praat Extraction:** Rolling window extraction to bypass micro-spikes.
+
+## Licensing
+
+Original project code is available under the [MIT License](LICENSE). Third-party components retain their own licenses.
