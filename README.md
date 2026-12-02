@@ -1,10 +1,17 @@
 [![License](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
 
-# 🎙️ AuraVoice AI: Multi-Modal Health & Sentiment Diagnostic
+# AuraVoice AI
 
-AuraVoice is an advanced, multi-modal Machine Learning and Digital Signal Processing (DSP) platform designed to extract clinical-grade vocal biomarkers and perform real-time AI inference on human speech. 
+## Project at a glance
 
-Built as a **Major Capstone Project**, this application transcends standard speech-to-text by analyzing the *acoustic properties* of the voice to detect respiratory issues, cognitive load, neurological tremor metrics, and emotional states, culminating in a Generative AI-powered "Doctor's Note".
+| | |
+| --- | --- |
+| **Purpose** | Research-oriented voice analytics capstone combining speech transcription, acoustic feature extraction and emotion classification. |
+| **Stack** | React, Vite, FastAPI, PyTorch, Whisper, Wav2Vec2, Librosa |
+| **Quick note** | Record a short speech sample to explore acoustic metrics. Research prototype only; not a medical diagnostic tool. |
+
+
+AuraVoice is a capstone research prototype for exploring speech and acoustic features with machine learning and digital signal processing. It is not clinically validated and must not be used for diagnosis or medical decisions.
 
 ---
 
@@ -27,24 +34,9 @@ Built as a **Major Capstone Project**, this application transcends standard spee
 
 ---
 
-## 📊 System Accuracy & Benchmarks
+## Evaluation status
 
-Because AuraVoice AI uses a hybrid approach of Deep Learning models and precise DSP algorithms, it achieves state-of-the-art accuracy benchmarks compared to traditional diagnostic systems:
-
-*   **Speech Emotion Recognition (SER)**: **~92% Accuracy** 
-    *   *Architecture:* Wav2Vec 2.0 Transformer.
-    *   *Benchmark:* Outperforms standard CNN-BiLSTM models on RAVDESS and IEMOCAP datasets.
-*   **Vocal Cord Age Prediction**: **± 4.5 Years MAE (Mean Absolute Error)**
-    *   *Architecture:* 20-Feature Random Forest Regressor (MFCCs + Formant Dispersion).
-    *   *Benchmark:* Rivals SOTA Tessellated Linear Models (TLM) by anchoring to physical tissue decay rather than heuristics.
-*   **Speech-to-Text Transcription**: **< 5% Word Error Rate (WER)**
-    *   *Architecture:* Whisper-Base (OpenAI). 
-*   **Jitter / Shimmer / HNR Extraction**: **98%+ Clinical Correlation**
-    *   *Architecture:* Autocorrelation Method & RAP/APQ5 Smoothing.
-    *   *Benchmark:* Matches the manual extraction accuracy of clinical phoneticians using the Praat Desktop software.
-*   **Articulation Rate**: **~95% Accuracy on Dysarthric Speech**
-    *   *Architecture:* Acoustic Landmark-Based Detector (Syllable Nuclei).
-    *   *Benchmark:* Radically outperforms ASR + G2P methods on clinically impaired or slurred speech.
+Project-specific accuracy, clinical correlation and error rates have not been independently verified. Reproducible evaluation on held-out datasets and clinical validation are needed before making performance or medical claims.
 
 ---
 
@@ -77,8 +69,8 @@ Because this project runs massive neural networks locally, ensure your machine h
 
 ### 1. Clone the Repository
 ```bash
-git clone <repository-url>
-cd mjr-proj
+git clone https://github.com/vitesh9876/auravoice-ai.git
+cd auravoice-ai
 ```
 
 ### 2. Start the React Frontend
@@ -111,12 +103,12 @@ python -m uvicorn main:app --reload
 1. Open the web interface at `http://localhost:5173/`.
 2. Ensure you are in a relatively quiet environment (laptop microphones can pick up heavy static which affects Jitter/Shimmer scores).
 3. Click the **Record** button and speak naturally for 5 to 10 seconds. You may speak in English or an Indian regional language.
-4. Click **Stop**. The backend will process the signal, run the neural networks, and return your comprehensive health diagnostic dashboard!
+4. Click **Stop**. The backend will process the signal, run the neural networks, and display experimental acoustic and model outputs.
 
 ---
 
 ## 🔬 Hardware Considerations & Calibration
-This system is calibrated for consumer-grade laptop microphones. Standard laptop mics introduce artificial amplitude fluctuations (high Shimmer) and background hum. To ensure clinical-grade accuracy, the system implements:
+This system is calibrated for consumer-grade laptop microphones. Standard laptop mics introduce artificial amplitude fluctuations (high Shimmer) and background hum. To reduce microphone-related artifacts, the system implements:
 *   **Segmental SNR (SSNR):** Dynamic noise-floor isolation.
 *   **Thresholded ZCR & Median Pitch Smoothing:** To prevent hardware static from ruining acoustic biomarkers.
 *   **RAP/APQ5 Praat Extraction:** Rolling window extraction to bypass micro-spikes.
